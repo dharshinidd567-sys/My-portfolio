@@ -2070,7 +2070,7 @@ export default function Portfolio() {
             <div className="stat-row">
               <div className="stat-card"><div className="stat-n"><Counter target={1} suffix="+" /></div><div className="stat-l">Yrs Exp</div></div>
               <div className="stat-card"><div className="stat-n"><Counter target={3} suffix="+" /></div><div className="stat-l">Projects</div></div>
-              <div className="stat-card"><div className="stat-n"><Counter target={25} suffix="+" /></div><div className="stat-l">Technologies</div></div>
+              <div className="stat-card"><div className="stat-n"><Counter target={20} suffix="+" /></div><div className="stat-l">Technologies</div></div>
             </div>
           </div>
         </div>
