@@ -542,7 +542,7 @@ function ContactForm() {
 function doDownload() {
   const a = document.createElement("a");
   a.href = resumePdf;
-  a.download = "Dharshini.S_Resume.pdf";
+  a.download = "Dharshini_S_RESUME.pdf";
   a.click();
 }
 
