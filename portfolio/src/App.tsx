@@ -1199,6 +1199,495 @@ const styles = `
       font-size: .4rem;
     }
   }
+
+  /* =========================================
+     FINAL RESPONSIVE / COLLAPSE FIXES
+  ========================================= */
+
+  html, body, #root {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  .hdr {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+    border: 1px solid rgba(61,126,255,.28);
+    border-radius: 9px;
+    background: rgba(7,13,24,.9);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--cyan);
+    transition: transform .25s ease, opacity .2s ease;
+  }
+
+  .menu-toggle.is-open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle.is-open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle.is-open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .hero,
+  .si,
+  .resume-card,
+  .contact-grid,
+  .about-grid,
+  .proj-grid,
+  .sk-grid,
+  .dna-grid {
+    min-width: 0;
+  }
+
+  .hero-copy,
+  .hero-panel,
+  .about-text,
+  .dna-wrap,
+  .resume-info,
+  .resume-actions {
+    min-width: 0;
+  }
+
+  .hero-desc,
+  .about-text p,
+  .proj-desc,
+  .proj-hl li,
+  .dna-card p,
+  .resume-info p,
+  .ci-val {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  /* JSX uses .resume-actions, so style that class directly. */
+  .resume-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: nowrap;
+    width: auto;
+  }
+
+  .resume-actions .btn {
+    min-width: 250px;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 900px) {
+    .hdr {
+      padding: .85rem 1rem;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+    }
+
+    /* Mobile hamburger */
+    .menu-toggle {
+      display: flex;
+      position: relative;
+      z-index: 602;
+      flex-shrink: 0;
+    }
+
+    .hdr nav {
+      position: absolute;
+      top: calc(100% + .5rem);
+      right: 1rem;
+      left: auto;
+      width: min(270px, calc(100vw - 2rem));
+      max-width: none;
+      overflow: visible;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
+    }
+
+    .hdr nav.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .hdr .nav-list,
+    .hdr nav.open .nav-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      padding: .45rem;
+      background: rgba(5,10,19,.98);
+      border: 1px solid rgba(61,126,255,.24);
+      border-radius: 12px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.55), 0 0 25px rgba(61,126,255,.08);
+      overflow: hidden;
+    }
+
+    .hdr .nav-list li {
+      width: 100%;
+    }
+
+    .hdr .nav-link {
+      display: block;
+      width: 100%;
+      padding: .85rem .8rem;
+      font-size: .66rem;
+      border-radius: 7px;
+    }
+
+    .hdr .nav-link:hover {
+      background: rgba(61,126,255,.08);
+    }
+
+    .hero {
+      width: 100%;
+      max-width: 100%;
+      padding: 7rem 1.25rem 4.5rem;
+      gap: 2.5rem;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-copy {
+      width: 100%;
+      max-width: 700px;
+    }
+
+    .eyebrow {
+      justify-content: center;
+      flex-wrap: wrap;
+      line-height: 1.7;
+    }
+
+    .hero-desc {
+      width: 100%;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-acts {
+      width: 100%;
+      justify-content: center;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .hero-acts .btn {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .hero-panel {
+      width: 100%;
+      flex: none;
+    }
+
+    .si {
+      width: 100%;
+      max-width: 100%;
+      padding: 4rem 1.25rem;
+    }
+
+    .about-grid,
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .dna-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .resume-card {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      text-align: center;
+      padding: 2rem 1.25rem;
+      gap: 1.5rem;
+    }
+
+    .resume-info p {
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .r-chips {
+      justify-content: center;
+    }
+
+    .resume-actions {
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .resume-actions .btn {
+      flex: 1 1 220px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hdr {
+      padding: .75rem .85rem;
+    }
+
+    .brand {
+      font-size: 1.3rem;
+    }
+
+    .hero {
+      padding: 6.25rem .9rem 4rem;
+      gap: 2.2rem;
+    }
+
+    .hero-name {
+      font-size: clamp(3rem, 16vw, 4.2rem);
+    }
+
+    .hero-desc {
+      font-size: .84rem;
+      line-height: 1.75;
+    }
+
+    .hero-acts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .65rem;
+    }
+
+    .hero-acts .btn {
+      width: 100%;
+      padding: .75rem .45rem;
+      font-size: .57rem;
+      letter-spacing: .07em;
+      justify-content: center;
+    }
+
+    .hero-acts .btn-dl {
+      grid-column: 1 / -1;
+    }
+
+    .av-wrap {
+      width: 190px;
+      height: 190px;
+    }
+
+    .stat-row {
+      width: 100%;
+      max-width: 420px;
+      gap: .45rem;
+    }
+
+    .stat-card {
+      padding: .75rem .3rem;
+    }
+
+    .stat-n {
+      font-size: 1.55rem;
+    }
+
+    .stat-l {
+      font-size: .45rem;
+    }
+
+    .si {
+      padding: 3.5rem .9rem;
+    }
+
+    .s-title {
+      font-size: 2.35rem;
+      margin-bottom: 2rem;
+    }
+
+    .sk-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .proj-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .dna-grid {
+      grid-template-columns: 1fr;
+      gap: .7rem;
+    }
+
+    .dna-card {
+      min-height: auto;
+      padding: .95rem;
+    }
+
+    .dna-card p {
+      font-size: .72rem;
+    }
+
+    /* Keep the development flow inside the phone width. */
+    .dna-flow {
+      width: 100%;
+      max-width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: .25rem;
+      padding: .75rem .45rem;
+      overflow: hidden;
+    }
+
+    .dna-flow-item {
+      min-width: 0;
+      justify-content: center;
+      gap: .2rem;
+    }
+
+    .dna-flow-item span,
+    .dna-flow-item strong,
+    .dna-arrow {
+      white-space: nowrap;
+    }
+
+    .dna-flow-item strong {
+      font-size: .48rem;
+    }
+
+    .dna-arrow {
+      margin: 0;
+      font-size: .55rem;
+    }
+
+    /* Resume buttons collapse vertically on small screens. */
+    .resume-card {
+      padding: 1.5rem .9rem;
+      border-radius: 16px;
+    }
+
+    .resume-info h3 {
+      font-size: 2rem;
+    }
+
+    .resume-actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: .7rem;
+    }
+
+    .resume-actions .btn {
+      width: 100%;
+      min-width: 0;
+      flex: none;
+      justify-content: center;
+    }
+
+    .resume-actions .btn-ghost {
+      margin-left: 0 !important;
+    }
+
+    .contact-grid,
+    .f-row {
+      grid-template-columns: 1fr;
+    }
+
+    .c-form-box {
+      padding: 1.2rem;
+    }
+
+    .ftr {
+      padding: 1.5rem 1rem;
+      flex-direction: column;
+      gap: .5rem;
+      text-align: center;
+    }
+
+    .scroll-ind {
+      bottom: .2rem;
+      font-size: .5rem;
+    }
+
+    .scroll-line {
+      margin-top: 2rem;
+      height: 28px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .brand {
+      font-size: 1.15rem;
+    }
+
+    .menu-toggle {
+      width: 38px;
+      height: 38px;
+    }
+
+    .hero {
+      padding-left: .7rem;
+      padding-right: .7rem;
+    }
+
+    .hero-name {
+      font-size: 2.8rem;
+    }
+
+    .hero-acts {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-acts .btn-dl {
+      grid-column: auto;
+    }
+
+    /* On very narrow phones the flow becomes a clean vertical sequence. */
+    .dna-flow {
+      grid-template-columns: 1fr;
+      gap: .35rem;
+    }
+
+    .dna-arrow {
+      transform: rotate(90deg);
+    }
+
+    .si {
+      padding-left: .75rem;
+      padding-right: .75rem;
+    }
+  }
+
 `;
 
 const skillCats = [
@@ -1508,6 +1997,7 @@ function ContactForm() {
 /* ══ MAIN ══ */
 export default function Portfolio() {
   const { dot, ring } = useCursor();
+  const [menuOpen, setMenuOpen] = useState(false);
   useReveal();
   const tw = useTypewriter(["{ Full Stack Developer }", "{ React.js Developer }", "{ React Native Developer }", "{ Flutter Developer }"]);
 
@@ -1523,7 +2013,35 @@ export default function Portfolio() {
       {/* HEADER */}
       <header className="hdr">
         <div className="brand">DHARSHINI</div>
-        <nav><ul className="nav-list">{navItems.map(it => <li key={it.href}><a href={it.href} className="nav-link" data-n={it.n}>{it.label}</a></li>)}</ul></nav>
+
+        <button
+          type="button"
+          className={`menu-toggle ${menuOpen ? "is-open" : ""}`}
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(prev => !prev)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+
+        <nav className={menuOpen ? "open" : ""}>
+          <ul className="nav-list">
+            {navItems.map(it => (
+              <li key={it.href}>
+                <a
+                  href={it.href}
+                  className="nav-link"
+                  data-n={it.n}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {it.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </header>
 
       {/* HERO */}
