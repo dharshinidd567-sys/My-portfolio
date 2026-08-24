@@ -252,7 +252,7 @@ const styles = `
   .ain-r.vis { opacity:1; transform:translateX(0); }
 
   
-  /* ENGINEERING DNA — SIMPLE & CLEAN */
+  /* Core Strengths — SIMPLE & CLEAN */
   .about-grid {
     display:grid;
     grid-template-columns:minmax(0, .95fr) minmax(0, 1.35fr);
@@ -900,7 +900,7 @@ export default function Portfolio() {
       <div className="dna-wrap ain-r">
 
         <div className="dna-label">
-          ENGINEERING DNA
+          CORE STRENGTHS
         </div>
 
         <div className="dna-grid">
