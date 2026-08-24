@@ -265,49 +265,107 @@ const styles = `
 `;
 
 const skillCats = [
-  { label:"Frontend", icon:"🖥️", skills:[
-    {n:"React.js",ic:"⚛️"},{n:"JavaScript ES6+",ic:"🟡"},{n:"TypeScript",ic:"🔷"},
-    {n:"HTML5 / CSS3",ic:"🌐"},{n:"SCSS (Sass)",ic:"🎨"},{n:"Redux Toolkit",ic:"🔄"},{n:"Bootstrap",ic:"🅱️"},
-  ]},
-  { label:"Mobile Development", icon:"📱", skills:[
-    {n:"Flutter",ic:"💙"},{n:"Dart",ic:"🎯"},{n:"Cross-platform Dev",ic:"🔀"},
-  ]},
-  { label:"Backend", icon:"⚙️", skills:[
-    {n:"Node.js",ic:"🟢"},{n:"Express.js",ic:"🚂"},{n:"REST API",ic:"🔌"},{n:"JWT Auth",ic:"🔐"},{n:"OAuth",ic:"🛡️"},
-  ]},
-  { label:"Database & ORM", icon:"🗄️", skills:[
-    {n:"MySQL",ic:"🐬"},{n:"Sequelize ORM",ic:"🔗"},{n:"DB Design",ic:"🏛️"},
-  ]},
-  { label:"Tools & Platforms", icon:"🛠️", skills:[
-    {n:"Git & GitHub",ic:"🐙"},{n:"Postman",ic:"📮"},{n:"VS Code",ic:"💻"},{n:"Figma",ic:"🎨"},{n:"AWS Basics",ic:"☁️"},{n:"Docker Basics",ic:"🐳"},
-  ]},
-  { label:"Collaboration", icon:"🤝", skills:[
-    {n:"Git Workflows",ic:"🌿"},{n:"Agile / Scrum",ic:"📋"},{n:"Code Reviews",ic:"👁️"},{n:"Branching & PRs",ic:"🔀"},
-  ]},
+  {
+    label: "Frontend", icon: "🖥️", skills: [
+      { n: "React.js", ic: "⚛️" }, { n: "JavaScript ES6+", ic: "🟡" }, { n: "TypeScript", ic: "🔷" },
+      { n: "HTML5 / CSS3", ic: "🌐" }, { n: "SCSS (Sass)", ic: "🎨" }, { n: "Redux Toolkit", ic: "🔄" }, { n: "Bootstrap", ic: "🅱️" },
+    ]
+  },
+  {
+    label: "Mobile Development", icon: "📱", skills: [
+      { n: "React Native", ic: "⚛️" }, { n: "Expo", ic: "🚀" }, { n: "Flutter", ic: "💙" }, { n: "Dart", ic: "🎯" },
+      { n: "Cross-platform Development", ic: "🔀" },
+    ]
+  },
+  {
+    label: "Backend", icon: "⚙️", skills: [
+      { n: "Node.js", ic: "🟢" }, { n: "Express.js", ic: "🚂" }, { n: "REST API", ic: "🔌" }, { n: "JWT Auth", ic: "🔐" }, { n: "OAuth", ic: "🛡️" },
+    ]
+  },
+  {
+    label: "Database & ORM", icon: "🗄️", skills: [
+      { n: "Supabase", ic: "⚡" }, { n: "MySQL", ic: "🐬" }, { n: "MongoDB", ic: "🍃" }, { n: "Sequelize ORM", ic: "🔗" }, { n: "DB Design", ic: "🏛️" },
+    ]
+  },
+  {
+    label: "AI & Analytics", icon: "🧠", skills: [
+      { n: "LLM / AI", ic: "🤖" }, { n: "PostHog", ic: "📊" }, { n: "AI API Integration", ic: "✨" },
+    ]
+  },
+  {
+    label: "Testing & Quality", icon: "🧪", skills: [
+      { n: "k6 Performance Testing", ic: "🚀" }, { n: "Sanity Testing", ic: "✅" }, { n: "Regression Testing", ic: "🔄" }, { n: "API Testing", ic: "📮" },
+    ]
+  },
+  {
+    label: "Tools & Platforms", icon: "🛠️", skills: [
+      { n: "Git & GitHub", ic: "🐙" }, { n: "Postman", ic: "📮" }, { n: "VS Code", ic: "💻" }, { n: "Figma", ic: "🎨" }, { n: "NPM", ic: "📦" },
+    ]
+  },
+  {
+    label: "Collaboration", icon: "🤝", skills: [
+      { n: "Git Workflows", ic: "🌿" }, { n: "Agile / Scrum", ic: "📋" }, { n: "Code Reviews", ic: "👁️" }, { n: "Branching & PRs", ic: "🔀" },
+    ]
+  },
 ];
 
 const competencies = [
-  "Bug Fixing & Debugging","Feature Enhancement","Performance Optimization",
-  "Responsive Design","Cross-browser Compatibility","Modern UI & Animations",
-  "Application Upgrades","Clean Code Practices","Problem Solving","Team Collaboration",
+  "Bug Fixing & Debugging", "Feature Enhancement", "Performance Optimization",
+  "Responsive Design", "Cross-browser Compatibility", "Modern UI & Animations",
+  "REST API Integration", "Database Operations", "AI / LLM Integration",
+  "GitHub Scraping", "PostHog Analytics", "k6 Performance Testing",
+  "Sanity & Regression Testing", "Clean Code Practices", "Problem Solving", "Team Collaboration",
 ];
 
 const projects = [
-  { title:"Sales Automation", badge:"fl", bl:"Flutter", desc:"Cross-platform mobile app automating sales workflows for field teams with real-time sync and reporting.",
-    hl:["Built with Flutter & Dart for Android/iOS","Lead tracking, follow-up reminders & reports","Real-time REST API data sync","Offline mode with local caching","JWT-based authentication"],
-    tech:["Flutter","Dart","REST API","JWT","MySQL"] },
-  { title:"HRMS", badge:"fl", bl:"Flutter", desc:"Complete Human Resource Management System — employees, attendance, payroll, and leave in one cross-platform app.",
-    hl:["Employee onboarding, leave & attendance module","Payroll processing with summary reports","Role-based access: Admin / HR / Employee","Node.js + Express backend with Sequelize ORM","MySQL DB with migrations & associations"],
-    tech:["Flutter","Node.js","Express.js","MySQL","Sequelize"] },
-  { title:"Fingertip", badge:"rx", bl:"React", desc:"Smart business management web platform with analytics dashboard, modular UI, and full backend integration.",
-    hl:["React.js + Redux Toolkit + TypeScript","Interactive dashboard with KPIs & charts","Module-based responsive UI with SCSS","REST API integration with Node.js backend","JWT auth with role-based access control"],
-    tech:["React.js","Redux","TypeScript","SCSS","Node.js","JWT"] },
+  {
+    title: "Chess Tournament Platform",
+    badge: "rx",
+    bl: "React Native",
+    desc: "Tournament management and discovery platform built with React Native and TypeScript, including schedules, search/filtering, REST API integration, analytics, and performance testing.",
+    hl: [
+      "React Native + TypeScript mobile application",
+      "Tournament search, filtering and schedule workflows",
+      "REST API and Supabase integration",
+      "PostHog analytics and user-event tracking",
+      "k6 performance testing and regression validation",
+    ],
+    tech: ["React Native", "TypeScript", "Node.js", "Supabase", "REST API", "PostHog", "k6"]
+  },
+  {
+    title: "Sales Automation CRM",
+    badge: "fl",
+    bl: "Flutter",
+    desc: "Cross-platform business application for sales teams with lead management, follow-up workflows, reporting, authentication, and API-driven data synchronization.",
+    hl: [
+      "Flutter + Dart for cross-platform mobile development",
+      "Lead tracking, follow-up reminders and reports",
+      "REST API integration with backend services",
+      "JWT-based authentication",
+      "MySQL database integration",
+    ],
+    tech: ["Flutter", "Dart", "Node.js", "REST API", "JWT", "MySQL"]
+  },
+  {
+    title: "HRMS",
+    badge: "fl",
+    bl: "Flutter",
+    desc: "Human Resource Management System covering employee management, attendance, leave, payroll, authentication, and role-based access.",
+    hl: [
+      "Employee onboarding, leave and attendance modules",
+      "Payroll processing and summary reports",
+      "Admin / HR / Employee role-based access",
+      "Node.js + Express backend with Sequelize ORM",
+      "MySQL database with associations and migrations",
+    ],
+    tech: ["Flutter", "Node.js", "Express.js", "MySQL", "Sequelize"]
+  },
 ];
 
 const navItems = [
-  {label:"Home",href:"#home",n:"01"},{label:"Skills",href:"#skills",n:"02"},
-  {label:"Projects",href:"#projects",n:"03"},{label:"About",href:"#about",n:"04"},
-  {label:"Contact",href:"#contact",n:"05"},
+  { label: "Home", href: "#home", n: "01" }, { label: "Skills", href: "#skills", n: "02" },
+  { label: "Projects", href: "#projects", n: "03" }, { label: "About", href: "#about", n: "04" },
+  { label: "Contact", href: "#contact", n: "05" },
 ];
 
 /* ── Particle Canvas ── */
@@ -324,32 +382,32 @@ function Particles() {
     c.width = W; c.height = H;
     const onResize = () => { W = window.innerWidth; H = window.innerHeight; c.width = W; c.height = H; };
     window.addEventListener("resize", onResize);
-    const pts = Array.from({length:55}, () => ({ x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35, r:Math.random()*1.4+.4 }));
+    const pts = Array.from({ length: 55 }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.4 + .4 }));
     let mx = -999, my = -999;
     const onMove = (e: MouseEvent) => { mx = e.clientX; my = e.clientY; };
     window.addEventListener("mousemove", onMove);
     let raf: number | null = null;
     const draw = () => {
-      ctx.clearRect(0,0,W,H);
+      ctx.clearRect(0, 0, W, H);
       pts.forEach(p => {
         p.x += p.vx; p.y += p.vy;
-        if (p.x<0) p.x=W; if (p.x>W) p.x=0;
-        if (p.y<0) p.y=H; if (p.y>H) p.y=0;
-        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-        ctx.fillStyle="rgba(61,126,255,0.45)"; ctx.fill();
+        if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+        if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(61,126,255,0.45)"; ctx.fill();
       });
-      for (let i=0;i<pts.length;i++) {
-        for (let j=i+1;j<pts.length;j++) {
-          const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, d=Math.hypot(dx,dy);
-          if (d<110) { ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[j].x,pts[j].y); ctx.strokeStyle=`rgba(61,126,255,${.12*(1-d/110)})`; ctx.lineWidth=.5; ctx.stroke(); }
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y, d = Math.hypot(dx, dy);
+          if (d < 110) { ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.strokeStyle = `rgba(61,126,255,${.12 * (1 - d / 110)})`; ctx.lineWidth = .5; ctx.stroke(); }
         }
-        const dx=pts[i].x-mx, dy=pts[i].y-my, d=Math.hypot(dx,dy);
-        if (d<130) { ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(mx,my); ctx.strokeStyle=`rgba(0,229,255,${.2*(1-d/130)})`; ctx.lineWidth=.65; ctx.stroke(); }
+        const dx = pts[i].x - mx, dy = pts[i].y - my, d = Math.hypot(dx, dy);
+        if (d < 130) { ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(mx, my); ctx.strokeStyle = `rgba(0,229,255,${.2 * (1 - d / 130)})`; ctx.lineWidth = .65; ctx.stroke(); }
       }
       raf = requestAnimationFrame(draw);
     };
     draw();
-    return () => { if (raf !== null) cancelAnimationFrame(raf); window.removeEventListener("resize",onResize); window.removeEventListener("mousemove",onMove); };
+    return () => { if (raf !== null) cancelAnimationFrame(raf); window.removeEventListener("resize", onResize); window.removeEventListener("mousemove", onMove); };
   }, []);
   return <canvas ref={ref} id="pcvs" />;
 }
@@ -357,14 +415,14 @@ function Particles() {
 /* ── Cursor ── */
 function useCursor() {
   const dot = useRef<HTMLDivElement | null>(null), ring = useRef<HTMLDivElement | null>(null);
-  const pos = useRef({x:0,y:0}), rpos = useRef({x:0,y:0});
+  const pos = useRef({ x: 0, y: 0 }), rpos = useRef({ x: 0, y: 0 });
   useEffect(() => {
-    const move = (e: MouseEvent) => { pos.current={x:e.clientX,y:e.clientY}; if(dot.current){dot.current.style.left=e.clientX+"px";dot.current.style.top=e.clientY+"px";} };
-    const over = (e: MouseEvent) => { const t=e.target; if(t instanceof Element&&t.closest("a,button,.btn,.sk-tag,.proj-card,.hl-bar,.ci-item,.stat-card,.comp-item")) ring.current?.classList.add("on"); else ring.current?.classList.remove("on"); };
-    let raf: number | null = null; const lerp=(a:number,b:number,t:number)=>a+(b-a)*t;
-    const tick = () => { rpos.current.x=lerp(rpos.current.x,pos.current.x,.1); rpos.current.y=lerp(rpos.current.y,pos.current.y,.1); if(ring.current){ring.current.style.left=rpos.current.x+"px";ring.current.style.top=rpos.current.y+"px";} raf=requestAnimationFrame(tick); };
-    tick(); window.addEventListener("mousemove",move); window.addEventListener("mouseover",over);
-    return () => { if (raf !== null) cancelAnimationFrame(raf); window.removeEventListener("mousemove",move); window.removeEventListener("mouseover",over); };
+    const move = (e: MouseEvent) => { pos.current = { x: e.clientX, y: e.clientY }; if (dot.current) { dot.current.style.left = e.clientX + "px"; dot.current.style.top = e.clientY + "px"; } };
+    const over = (e: MouseEvent) => { const t = e.target; if (t instanceof Element && t.closest("a,button,.btn,.sk-tag,.proj-card,.hl-bar,.ci-item,.stat-card,.comp-item")) ring.current?.classList.add("on"); else ring.current?.classList.remove("on"); };
+    let raf: number | null = null; const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+    const tick = () => { rpos.current.x = lerp(rpos.current.x, pos.current.x, .1); rpos.current.y = lerp(rpos.current.y, pos.current.y, .1); if (ring.current) { ring.current.style.left = rpos.current.x + "px"; ring.current.style.top = rpos.current.y + "px"; } raf = requestAnimationFrame(tick); };
+    tick(); window.addEventListener("mousemove", move); window.addEventListener("mouseover", over);
+    return () => { if (raf !== null) cancelAnimationFrame(raf); window.removeEventListener("mousemove", move); window.removeEventListener("mouseover", over); };
   }, []);
   return { dot, ring };
 }
@@ -373,22 +431,22 @@ function useCursor() {
 function useReveal() {
   useEffect(() => {
     const els = document.querySelectorAll(".ain,.ain-l,.ain-r");
-    const obs = new IntersectionObserver(entries => { entries.forEach((e,i)=>{ if(e.isIntersecting) setTimeout(()=>e.target.classList.add("vis"),i*70); }); },{threshold:.08});
-    els.forEach(el=>obs.observe(el)); return ()=>obs.disconnect();
-  },[]);
+    const obs = new IntersectionObserver(entries => { entries.forEach((e, i) => { if (e.isIntersecting) setTimeout(() => e.target.classList.add("vis"), i * 70); }); }, { threshold: .08 });
+    els.forEach(el => obs.observe(el)); return () => obs.disconnect();
+  }, []);
 }
 
 /* ── Typewriter ── */
 function useTypewriter(phrases: string[]) {
-  const [text,setText] = useState(""); const [pi,setPi] = useState(0); const [del,setDel] = useState(false);
-  useEffect(()=>{
-    const full=phrases[pi]; let t: ReturnType<typeof setTimeout> | undefined;
-    if(!del&&text.length<full.length) t=setTimeout(()=>setText(full.slice(0,text.length+1)),65);
-    else if(!del&&text.length===full.length) t=setTimeout(()=>setDel(true),1800);
-    else if(del&&text.length>0) t=setTimeout(()=>setText(text.slice(0,-1)),35);
-    else if(del&&text.length===0) { setDel(false); setPi((pi+1)%phrases.length); }
-    return ()=>clearTimeout(t);
-  },[text,del,pi,phrases]);
+  const [text, setText] = useState(""); const [pi, setPi] = useState(0); const [del, setDel] = useState(false);
+  useEffect(() => {
+    const full = phrases[pi]; let t: ReturnType<typeof setTimeout> | undefined;
+    if (!del && text.length < full.length) t = setTimeout(() => setText(full.slice(0, text.length + 1)), 65);
+    else if (!del && text.length === full.length) t = setTimeout(() => setDel(true), 1800);
+    else if (del && text.length > 0) t = setTimeout(() => setText(text.slice(0, -1)), 35);
+    else if (del && text.length === 0) { setDel(false); setPi((pi + 1) % phrases.length); }
+    return () => clearTimeout(t);
+  }, [text, del, pi, phrases]);
   return text;
 }
 
@@ -399,13 +457,13 @@ type CounterProps = {
 };
 
 function Counter({ target, suffix = "" }: CounterProps) {
-  const [v,setV] = useState(0); const ref = useRef<HTMLSpanElement | null>(null);
-  useEffect(()=>{
-    const obs = new IntersectionObserver(entries=>{
-      if(entries[0].isIntersecting){ let s=0; const step=()=>{ s+=Math.ceil((target-s)/8)||1; if(s>=target){setV(target);return;} setV(s); requestAnimationFrame(step); }; requestAnimationFrame(step); obs.disconnect(); }
-    },{threshold:.5});
-    if(ref.current) obs.observe(ref.current); return ()=>obs.disconnect();
-  },[target]);
+  const [v, setV] = useState(0); const ref = useRef<HTMLSpanElement | null>(null);
+  useEffect(() => {
+    const obs = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) { let s = 0; const step = () => { s += Math.ceil((target - s) / 8) || 1; if (s >= target) { setV(target); return; } setV(s); requestAnimationFrame(step); }; requestAnimationFrame(step); obs.disconnect(); }
+    }, { threshold: .5 });
+    if (ref.current) obs.observe(ref.current); return () => obs.disconnect();
+  }, [target]);
   return <span ref={ref}>{v}{suffix}</span>;
 }
 
@@ -446,36 +504,37 @@ type ContactFormData = {
 type ContactFormErrors = Partial<Record<keyof ContactFormData, string>>;
 
 function ContactForm() {
-  const [form,setForm] = useState<ContactFormData>({name:"",email:"",purpose:"",message:""});
-  const [errors,setErrors] = useState<ContactFormErrors>({}); const [submitted,setSubmitted] = useState(false); const [loading,setLoading] = useState(false);
-  const validate = (): ContactFormErrors => { const e: ContactFormErrors = {}; if(!form.name.trim())e.name="Name is required"; if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))e.email="Valid email required"; if(!form.purpose)e.purpose="Select a purpose"; if(form.message.length<20)e.message="At least 20 characters"; return e; };
-  const change = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => { const field = e.target.name as keyof ContactFormData; setForm(p=>({...p,[field]:e.target.value})); if(errors[field]) setErrors(p=>({...p,[field]:""})); };
-  const submit = () => { const e=validate(); if(Object.keys(e).length){setErrors(e);return;} setLoading(true); const s=encodeURIComponent(`[${form.purpose}] Message from ${form.name}`); const b=encodeURIComponent(`Hi Dharshini,\n\n${form.message}\n\nBest regards,\n${form.name}\n${form.email}`); window.location.href=`mailto:dharshinidd567@gmail.com?subject=${s}&body=${b}`; setTimeout(()=>{setLoading(false);setSubmitted(true);},800); };
-  if(submitted) return <div className="c-form-box"><h3>Start a Project</h3><div className="fsuccess"><span style={{fontSize:"2.2rem"}}>✅</span><div style={{color:"var(--white)",fontFamily:"var(--font-b)",fontSize:"1rem"}}>Message sent — Thank you, {form.name}!</div><div>Your email client has been opened.</div></div></div>;
+  const [form, setForm] = useState<ContactFormData>({ name: "", email: "", purpose: "", message: "" });
+  const [errors, setErrors] = useState<ContactFormErrors>({}); const [submitted, setSubmitted] = useState(false); const [loading, setLoading] = useState(false);
+  const validate = (): ContactFormErrors => { const e: ContactFormErrors = {}; if (!form.name.trim()) e.name = "Name is required"; if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = "Valid email required"; if (!form.purpose) e.purpose = "Select a purpose"; if (form.message.length < 20) e.message = "At least 20 characters"; return e; };
+  const change = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => { const field = e.target.name as keyof ContactFormData; setForm(p => ({ ...p, [field]: e.target.value })); if (errors[field]) setErrors(p => ({ ...p, [field]: "" })); };
+  const submit = () => { const e = validate(); if (Object.keys(e).length) { setErrors(e); return; } setLoading(true); const s = encodeURIComponent(`[${form.purpose}] Message from ${form.name}`); const b = encodeURIComponent(`Hi Dharshini,\n\n${form.message}\n\nBest regards,\n${form.name}\n${form.email}`); window.location.href = `mailto:dharshinidd567@gmail.com?subject=${s}&body=${b}`; setTimeout(() => { setLoading(false); setSubmitted(true); }, 800); };
+  if (submitted) return <div className="c-form-box"><h3>Career Opportunities</h3><div className="fsuccess"><span style={{ fontSize: "2.2rem" }}>✅</span><div style={{ color: "var(--white)", fontFamily: "var(--font-b)", fontSize: "1rem" }}>Message sent — Thank you, {form.name}!</div><div>Your email client has been opened with the opportunity details.</div></div></div>;
   return (
     <div className="c-form-box">
-      <h3>Start a Project</h3>
-      <p>Fill out the form and I'll get back to you within 24 hours.</p>
+      <h3>Career Opportunities</h3>
+      <p>Send your opportunity details and I’ll get back to you as soon as possible.</p>
       <div className="f-row">
-        <div className="fg"><label className="flbl">Your Name</label><input className="finp" name="name" placeholder="John Doe" value={form.name} onChange={change}/>{errors.name&&<div className="ferr">⚠ {errors.name}</div>}</div>
-        <div className="fg"><label className="flbl">Email</label><input className="finp" name="email" type="email" placeholder="john@company.com" value={form.email} onChange={change}/>{errors.email&&<div className="ferr">⚠ {errors.email}</div>}</div>
+        <div className="fg"><label className="flbl">Your Name</label><input className="finp" name="name" placeholder="John Doe" value={form.name} onChange={change} />{errors.name && <div className="ferr">⚠ {errors.name}</div>}</div>
+        <div className="fg"><label className="flbl">Email</label><input className="finp" name="email" type="email" placeholder="john@company.com" value={form.email} onChange={change} />{errors.email && <div className="ferr">⚠ {errors.email}</div>}</div>
       </div>
       <div className="fg">
         <label className="flbl">Purpose</label>
         <select className="fsel" name="purpose" value={form.purpose} onChange={change}>
           <option value="">Select purpose...</option>
           <option value="Job Opportunity">💼 Job Opportunity</option>
-          <option value="Flutter Project">💙 Flutter Project</option>
-          <option value="React Project">⚛️ React Project</option>
-          <option value="Full Stack Project">🔧 Full Stack Project</option>
-          <option value="Freelance">🚀 Freelance Work</option>
-          <option value="Collaboration">🤝 Collaboration</option>
+          <option value="Full Stack Developer Role">🔧 Full Stack Developer Role</option>
+          <option value="React / React Native Role">⚛️ React / React Native Role</option>
+          <option value="Software Developer Role">💻 Software Developer Role</option>
+          <option value="Web Developer Role">🌐 Web Developer Role</option>
+          <option value="Mobile Developer Role">📱 Mobile Developer Role</option>
+          <option value="Interview Opportunity">🎯 Interview Opportunity</option>
           <option value="Other">💬 Other</option>
         </select>
-        {errors.purpose&&<div className="ferr">⚠ {errors.purpose}</div>}
+        {errors.purpose && <div className="ferr">⚠ {errors.purpose}</div>}
       </div>
-      <div className="fg"><label className="flbl">Message</label><textarea className="ftxt" name="message" placeholder="Tell me about your project or opportunity..." value={form.message} onChange={change}/>{errors.message&&<div className="ferr">⚠ {errors.message}</div>}</div>
-      <MagBtn className="btn-primary" onClick={submit} style={{width:"100%",justifyContent:"center",marginTop:".5rem"}}>{loading?"Opening Mail…":"Send Message →"}</MagBtn>
+      <div className="fg"><label className="flbl">Message</label><textarea className="ftxt" name="message" placeholder="Tell me about the role or opportunity..." value={form.message} onChange={change} />{errors.message && <div className="ferr">⚠ {errors.message}</div>}</div>
+      <MagBtn className="btn-primary" onClick={submit} style={{ width: "100%", justifyContent: "center", marginTop: ".5rem" }}>{loading ? "Opening Mail…" : "Send Message →"}</MagBtn>
     </div>
   );
 }
@@ -491,7 +550,7 @@ function doDownload() {
 export default function Portfolio() {
   const { dot, ring } = useCursor();
   useReveal();
-  const tw = useTypewriter(["{ React.js Developer }","{ Flutter Developer }","{ Full Stack Builder }","{ UI/UX Enthusiast }"]);
+  const tw = useTypewriter(["{ Full Stack Developer }", "{ React.js Developer }", "{ React Native Developer }", "{ Flutter Developer }"]);
 
   return (
     <>
@@ -505,21 +564,21 @@ export default function Portfolio() {
       {/* HEADER */}
       <header className="hdr">
         <div className="brand">DHARSHINI</div>
-        <nav><ul className="nav-list">{navItems.map(it=><li key={it.href}><a href={it.href} className="nav-link" data-n={it.n}>{it.label}</a></li>)}</ul></nav>
+        <nav><ul className="nav-list">{navItems.map(it => <li key={it.href}><a href={it.href} className="nav-link" data-n={it.n}>{it.label}</a></li>)}</ul></nav>
       </header>
 
       {/* HERO */}
       <section id="home" className="hero-wrap">
         <div className="hero">
           <div className="hero-copy">
-            <div className="badge"><span className="pulse"/>Available for opportunities</div>
-            <div className="eyebrow">Junior Software Developer · 1 Year Experience</div>
+            <div className="badge"><span className="pulse" />Available for opportunities</div>
+            <div className="eyebrow">Full Stack Developer · 1 Year Professional Experience</div>
             <h1 className="hero-name">
               <span className="l1">HELLO, I'M</span>
               <span className="l2">DHARSHINI</span>
             </h1>
             <p className="hero-role">{tw}<span className="tw-cur">|</span></p>
-            <p className="hero-desc">I build scalable cross-platform mobile apps with Flutter and modern web applications with React.js — production-ready, clean, and delightful to use.</p>
+            <p className="hero-desc">I build modern web and mobile applications with React.js, React Native, TypeScript, Node.js, and Supabase — with experience in REST APIs, AI/LLM workflows, analytics, GitHub scraping, and performance testing.</p>
             <div className="hero-acts">
               <MagBtn href="#projects" className="btn-primary">View Projects →</MagBtn>
               <MagBtn href="#contact" className="btn-ghost">Let's Talk</MagBtn>
@@ -532,13 +591,13 @@ export default function Portfolio() {
               <div className="av-img">👩‍💻</div>
             */}
             <div className="stat-row">
-              <div className="stat-card"><div className="stat-n"><Counter target={1} suffix="+"/></div><div className="stat-l">Yrs Exp</div></div>
-              <div className="stat-card"><div className="stat-n"><Counter target={3} suffix="+"/></div><div className="stat-l">Projects</div></div>
-              <div className="stat-card"><div className="stat-n"><Counter target={20} suffix="+"/></div><div className="stat-l">Skills</div></div>
+              <div className="stat-card"><div className="stat-n"><Counter target={1} suffix="+" /></div><div className="stat-l">Yrs Exp</div></div>
+              <div className="stat-card"><div className="stat-n"><Counter target={4} suffix="+" /></div><div className="stat-l">Projects</div></div>
+              <div className="stat-card"><div className="stat-n"><Counter target={25} suffix="+" /></div><div className="stat-l">Technologies</div></div>
             </div>
           </div>
         </div>
-        <div className="scroll-ind"><div className="scroll-line"/><span>Scroll</span></div>
+        <div className="scroll-ind"><div className="scroll-line" /><span>Scroll</span></div>
       </section>
 
       {/* SKILLS */}
@@ -546,22 +605,22 @@ export default function Portfolio() {
         <div className="si">
           <div className="s-lbl ain">Capabilities</div>
           <h2 className="s-title ain">Technical <em>Skills</em></h2>
-          {skillCats.map((cat,ci)=>(
-            <div key={cat.label} className="cat-block ain" style={{transitionDelay:`${ci*55}ms`}}>
+          {skillCats.map((cat, ci) => (
+            <div key={cat.label} className="cat-block ain" style={{ transitionDelay: `${ci * 55}ms` }}>
               <div className="cat-title">{cat.icon} {cat.label}</div>
               <div className="sk-grid">
-                {cat.skills.map((sk,si)=>(
-                  <div key={sk.n} className="sk-tag" style={{transitionDelay:`${si*30}ms`}}>
+                {cat.skills.map((sk, si) => (
+                  <div key={sk.n} className="sk-tag" style={{ transitionDelay: `${si * 30}ms` }}>
                     <span className="sk-ic">{sk.ic}</span><span className="sk-nm">{sk.n}</span>
                   </div>
                 ))}
               </div>
             </div>
           ))}
-          <div className="cat-block ain" style={{transitionDelay:"330ms"}}>
+          <div className="cat-block ain" style={{ transitionDelay: "330ms" }}>
             <div className="cat-title">🎯 Core Competencies</div>
             <div className="comp-grid">
-              {competencies.map(c=><div key={c} className="comp-item"><span className="comp-dot"/>{c}</div>)}
+              {competencies.map(c => <div key={c} className="comp-item"><span className="comp-dot" />{c}</div>)}
             </div>
           </div>
         </div>
@@ -573,14 +632,14 @@ export default function Portfolio() {
           <div className="s-lbl ain">Showcase</div>
           <h2 className="s-title ain">Real-World <em>Projects</em></h2>
           <div className="proj-grid">
-            {projects.map((p,i)=>(
-              <article key={p.title} className="proj-card ain" style={{transitionDelay:`${i*90}ms`}}>
-                <span className="proj-n">0{i+1}</span>
-                <div className={`proj-bdg ${p.badge==="fl"?"bdg-fl":"bdg-rx"}`}>{p.badge==="fl"?"💙":"⚛️"} {p.bl}</div>
+            {projects.map((p, i) => (
+              <article key={p.title} className="proj-card ain" style={{ transitionDelay: `${i * 90}ms` }}>
+                <span className="proj-n">0{i + 1}</span>
+                <div className={`proj-bdg ${p.badge === "fl" ? "bdg-fl" : "bdg-rx"}`}>{p.badge === "fl" ? "💙" : "⚛️"} {p.bl}</div>
                 <h3 className="proj-title">{p.title}</h3>
                 <p className="proj-desc">{p.desc}</p>
-                <ul className="proj-hl">{p.hl.map((h,hi)=><li key={hi}>{h}</li>)}</ul>
-                <div className="proj-tech">{p.tech.map(t=><span key={t} className="t-tag">{t}</span>)}</div>
+                <ul className="proj-hl">{p.hl.map((h, hi) => <li key={hi}>{h}</li>)}</ul>
+                <div className="proj-tech">{p.tech.map(t => <span key={t} className="t-tag">{t}</span>)}</div>
               </article>
             ))}
           </div>
@@ -594,8 +653,8 @@ export default function Portfolio() {
           <h2 className="s-title ain">About <em>Me</em></h2>
           <div className="about-grid">
             <div className="about-text ain-l">
-              <p>I'm a junior software developer with <strong>1 year of experience</strong> at KnowledgeQ Interactive Consultancy Services. Specializing in <strong>React.js</strong> web apps, <strong>Flutter</strong> mobile apps, and <strong>Node.js</strong> backend services.</p>
-              <p>I work across the full stack — UI components, REST APIs, auth systems, and database design. <strong>Strong in building real-time, scalable applications with clean UI/UX.</strong></p>
+              <p>I'm a <strong>Full Stack Developer</strong> with professional experience at <strong>Nextflare Solutions LLC</strong> and <strong>KnowledgeQ Interactive Consultancy Services Pvt. Ltd.</strong>. I build modern web and mobile applications using <strong>React.js, React Native, TypeScript, Node.js, and Supabase</strong>.</p>
+              <p>My work spans frontend development, REST API integration, backend services, database operations, <strong>LLM/AI workflows, GitHub scraping, PostHog analytics, k6 performance testing, sanity testing, and regression testing</strong>.</p>
               <div className="edu-block">
                 <div className="edu-lbl">Education</div>
                 <div className="edu-deg">B.Sc. Computer Science</div>
@@ -604,8 +663,8 @@ export default function Portfolio() {
               </div>
             </div>
             <div>
-              {[{ic:"⚡",t:"Fast Learner",d:"Rapidly adapts to new tools, frameworks, and codebases."},{ic:"🤝",t:"Team Player",d:"Communicates clearly and collaborates with cross-functional teams."},{ic:"🧠",t:"Problem Solver",d:"Breaks complex challenges into clean, well-structured solutions."},{ic:"🚀",t:"Shipping Mindset",d:"Balances quality with speed — building production-ready features."}].map((h,i)=>(
-                <div key={h.t} className="hl-bar ain" style={{transitionDelay:`${i*90}ms`}}>
+              {[{ ic: "⚡", t: "Fast Learner", d: "Rapidly adapts to new tools, frameworks, and codebases." }, { ic: "🤝", t: "Team Player", d: "Communicates clearly and collaborates with cross-functional teams." }, { ic: "🧠", t: "Problem Solver", d: "Breaks complex challenges into clean, well-structured solutions." }, { ic: "🚀", t: "Shipping Mindset", d: "Balances quality with speed — building production-ready features." }].map((h, i) => (
+                <div key={h.t} className="hl-bar ain" style={{ transitionDelay: `${i * 90}ms` }}>
                   <span className="hl-ic">{h.ic}</span>
                   <div><strong>{h.t}</strong><p>{h.d}</p></div>
                 </div>
@@ -620,18 +679,18 @@ export default function Portfolio() {
         <div className="si">
           <div className="resume-card ain">
             <div className="resume-info">
-              <h3>Download My <em style={{fontStyle:"normal",color:"var(--cyan)"}}>Resume</em></h3>
-              <p>ATS-optimized resume covering skills, real-world projects, and experience — ready to share with top company recruiters.</p>
+              <h3>Download My <em style={{ fontStyle: "normal", color: "var(--cyan)" }}>Resume</em></h3>
+              <p>ATS-optimized resume covering professional experience, technical skills, and real-world projects — ready for full-time software development opportunities.</p>
               <div className="r-chips">
-                <span className="r-chip">⚛️ React Developer</span>
-                <span className="r-chip">💙 Flutter Developer</span>
-                <span className="r-chip">🔧 Full Stack</span>
-                <span className="r-chip">📅 1 Year Exp</span>
+                <span className="r-chip">⚛️ React / React Native</span>
+                <span className="r-chip">🔧 Full Stack Developer</span>
+                <span className="r-chip">💻 Web & Mobile Development</span>
+                <span className="r-chip">📅 1+ Year Experience</span>
               </div>
             </div>
             <div className="resume-acts">
-              <MagBtn className="btn-primary" onClick={doDownload} style={{minWidth:200,justifyContent:"center"}}>⬇ Download Resume</MagBtn>
-              <MagBtn href="mailto:dharshinidd567@gmail.com" className="btn-ghost" style={{minWidth:200,justifyContent:"center"}}>✉ Email Directly</MagBtn>
+              <MagBtn className="btn-primary" onClick={doDownload} style={{ minWidth: 200, justifyContent: "center" }}>⬇ Download Resume</MagBtn>
+              <MagBtn href="mailto:dharshinidd567@gmail.com" className="btn-ghost" style={{ minWidth: 200, justifyContent: "center" }}>✉ Email Directly</MagBtn>
             </div>
           </div>
         </div>
@@ -641,25 +700,37 @@ export default function Portfolio() {
       <section id="contact" className="sw contact-sec">
         <div className="si">
           <div className="s-lbl ain">Connect</div>
-          <h2 className="s-title ain">Let's <em>Build</em> Together</h2>
+          <h2 className="s-title ain">Let's <em>Connect</em></h2>
           <div className="contact-grid">
             <div className="ain-l">
-              <p style={{color:"var(--muted)",fontSize:"1.02rem",lineHeight:1.82,marginBottom:"1rem"}}>Open to <strong style={{color:"var(--white)"}}>junior developer roles</strong>, freelance React & Flutter projects, and collaborations.</p>
+              <p
+                style={{
+                  color: "var(--muted)",
+                  fontSize: "1.02rem",
+                  lineHeight: 1.82,
+                  marginBottom: "1rem",
+                }}
+              >
+                Open to <strong style={{ color: "var(--white)" }}>
+                  Full Stack Developer and Software Developer opportunities
+                </strong>{" "}
+                in web and mobile application development.
+              </p>
               <ul className="ci-list">
                 <li className="ci-item"><span className="ci-ic">✉️</span><div><span className="ci-lbl">Email</span><span className="ci-val"><a href="mailto:dharshinidd567@gmail.com">dharshinidd567@gmail.com</a></span></div></li>
                 <li className="ci-item"><span className="ci-ic">📞</span><div><span className="ci-lbl">Phone</span><span className="ci-val">9384494199</span></div></li>
                 <li className="ci-item"><span className="ci-ic">📍</span><div><span className="ci-lbl">Location</span><span className="ci-val">Coimbatore, India</span></div></li>
-                <li className="ci-item"><span className="ci-ic">💼</span><div><span className="ci-lbl">Open To</span><span className="ci-val">Jobs · Freelance · Collaboration</span></div></li>
+                <li className="ci-item"><span className="ci-ic">💼</span><div><span className="ci-lbl">Open To</span><span className="ci-val">Full-Time Software Development Roles</span></div></li>
               </ul>
             </div>
-            <div className="ain-r"><ContactForm/></div>
+            <div className="ain-r"><ContactForm /></div>
           </div>
         </div>
       </section>
 
       {/* FOOTER */}
       <footer className="ftr">
-        <div className="ftr-brand">React Developer | Flutter Developer</div>
+        <div className="ftr-brand">Full Stack Developer </div>
         <div className="ftr-txt">© {new Date().getFullYear()} Dharshini | Built with React & TypeScript</div>
       </footer>
     </>
