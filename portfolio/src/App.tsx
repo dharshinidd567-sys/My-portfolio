@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import AvatarIllustration from "./components/Avatarillustration";
-import resumePdf from "./assets/Dharshini.S_Resume.pdf";
+import resumePdf from "./assets/Dharshini_S_RESUME.pdf";
 const styles = `
   @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
 
@@ -473,24 +473,53 @@ type MagBtnProps = {
   className?: string;
   onClick?: () => void;
   href?: string;
+  download?: string;
   style?: CSSProperties;
 };
 
-function MagBtn({ children, className, onClick, href, style }: MagBtnProps) {
+function MagBtn({ children, className, onClick, href, download, style }: MagBtnProps) {
   const anchorRef = useRef<HTMLAnchorElement | null>(null);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
+
   const mm = (e: ReactMouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
     const el = e.currentTarget;
     const r = el.getBoundingClientRect();
-    el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px,${(e.clientY - r.top - r.height / 2) * 0.18}px)`;
+
+    el.style.transform = `translate(
+      ${(e.clientX - r.left - r.width / 2) * 0.18}px,
+      ${(e.clientY - r.top - r.height / 2) * 0.18}px
+    )`;
   };
+
   const ml = (e: ReactMouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
     e.currentTarget.style.transform = "translate(0,0)";
   };
-  const sharedProps = { className: `btn btn-shine ${className || ""}`, onMouseMove: mm, onMouseLeave: ml, style };
-  return href
-    ? <a href={href} ref={anchorRef} {...sharedProps}>{children}</a>
-    : <button onClick={onClick} ref={buttonRef} {...sharedProps}>{children}</button>;
+
+  const sharedProps = {
+    className: `btn btn-shine ${className || ""}`,
+    onMouseMove: mm,
+    onMouseLeave: ml,
+    style,
+  };
+
+  return href ? (
+    <a
+      href={href}
+      download={download}
+      ref={anchorRef}
+      {...sharedProps}
+    >
+      {children}
+    </a>
+  ) : (
+    <button
+      onClick={onClick}
+      ref={buttonRef}
+      {...sharedProps}
+    >
+      {children}
+    </button>
+  );
 }
 
 /* ── Contact Form ── */
@@ -539,13 +568,6 @@ function ContactForm() {
   );
 }
 
-function doDownload() {
-  const a = document.createElement("a");
-  a.href = resumePdf;
-  a.download = "Dharshini_S_RESUME.pdf";
-  a.click();
-}
-
 /* ══ MAIN ══ */
 export default function Portfolio() {
   const { dot, ring } = useCursor();
@@ -582,7 +604,7 @@ export default function Portfolio() {
             <div className="hero-acts">
               <MagBtn href="#projects" className="btn-primary">View Projects →</MagBtn>
               <MagBtn href="#contact" className="btn-ghost">Let's Talk</MagBtn>
-              <MagBtn className="btn-dl" onClick={doDownload}>⬇ Resume</MagBtn>
+              <MagBtn href={resumePdf} download="Dharshini_S_RESUME.pdf" className="btn-dl">⬇ Resume</MagBtn>
             </div>
           </div>
           <div className="hero-panel">
@@ -689,7 +711,7 @@ export default function Portfolio() {
               </div>
             </div>
             <div className="resume-acts">
-              <MagBtn className="btn-primary" onClick={doDownload} style={{ minWidth: 200, justifyContent: "center" }}>⬇ Download Resume</MagBtn>
+              <MagBtn href={resumePdf} download="Dharshini_S_RESUME.pdf" className="btn-primary" style={{ minWidth: 200, justifyContent: "center" }}>⬇ Download Resume</MagBtn>
               <MagBtn href="mailto:dharshinidd567@gmail.com" className="btn-ghost" style={{ minWidth: 200, justifyContent: "center" }}>✉ Email Directly</MagBtn>
             </div>
           </div>
