@@ -397,29 +397,807 @@ const styles = `
     font-size:.7rem;
   }
 
-/* RESPONSIVE */
-  @media(max-width:900px){
-    .hero{flex-direction:column;text-align:center;padding:7rem 1.5rem 4rem;}
-    .eyebrow{justify-content:center;}
-    .hero-acts{justify-content:center;}
-    .hero-panel{flex-direction:row;flex-wrap:wrap;justify-content:center;}
-    .about-grid,.contact-grid{grid-template-columns:1fr;gap:2.5rem;}
-    .hdr{padding:1rem 1.5rem;}
-    .si{padding:4rem 1.5rem;}
-    .stat-row{justify-content:center;}
-    .ftr{flex-direction:column;gap:.5rem;text-align:center;}
-    .resume-card{flex-direction:column;text-align:center;}
-    .r-chips{justify-content:center;}
+
+  /* =========================================
+     MOBILE / TABLET RESPONSIVE FIX
+  ========================================= */
+
+  @media (max-width: 900px) {
+
+    /* -----------------------------
+       HEADER
+    ----------------------------- */
+
+    .hdr {
+      padding: .9rem 1.2rem;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+    }
+
+    .nav-list {
+      gap: 1rem;
+    }
+
+
+    /* -----------------------------
+       HERO
+    ----------------------------- */
+
+    .hero {
+      width: 100%;
+      max-width: 100%;
+
+      min-height: auto;
+
+      flex-direction: column;
+
+      align-items: center;
+      justify-content: center;
+
+      text-align: center;
+
+      padding:
+        7rem
+        1.2rem
+        5rem;
+
+      gap: 3rem;
+
+      overflow: hidden;
+    }
+
+    .hero-copy {
+      width: 100%;
+      max-width: 700px;
+
+      min-width: 0;
+
+      flex: none;
+    }
+
+    .badge {
+      margin-bottom: 1.5rem;
+
+      font-size: .62rem;
+    }
+
+    .eyebrow {
+      width: 100%;
+
+      justify-content: center;
+
+      font-size: .65rem;
+
+      letter-spacing: .2em;
+
+      line-height: 1.7;
+
+      flex-wrap: wrap;
+    }
+
+    .hero-name {
+      font-size: clamp(
+        3.5rem,
+        13vw,
+        5.5rem
+      );
+
+      line-height: .92;
+
+      word-break: normal;
+    }
+
+    .hero-role {
+      font-size: .8rem;
+
+      min-height: 1.4em;
+
+      overflow-wrap: anywhere;
+    }
+
+    .hero-desc {
+      width: 100%;
+      max-width: 560px;
+
+      margin-left: auto;
+      margin-right: auto;
+
+      font-size: .95rem;
+
+      line-height: 1.75;
+
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+
+
+    /* -----------------------------
+       HERO BUTTONS
+    ----------------------------- */
+
+    .hero-acts {
+      width: 100%;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      gap: .75rem;
+
+      flex-wrap: wrap;
+
+      min-width: 0;
+    }
+
+    .hero-acts .btn {
+      flex: 0 1 auto;
+
+      white-space: nowrap;
+
+      min-width: 0;
+
+      padding:
+        .78rem
+        1.1rem;
+
+      font-size: .68rem;
+    }
+
+
+    /* -----------------------------
+       AVATAR
+    ----------------------------- */
+
+    .hero-panel {
+      width: 100%;
+
+      flex: none;
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 2rem;
+    }
+
+    .av-wrap {
+      width: 220px;
+      height: 220px;
+    }
+
+
+    /* -----------------------------
+       STATS
+    ----------------------------- */
+
+    .stat-row {
+      width: 100%;
+
+      max-width: 430px;
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      gap: .6rem;
+    }
+
+    .stat-card {
+      padding: .9rem .5rem;
+    }
+
+    .stat-n {
+      font-size: 1.8rem;
+    }
+
+    .stat-l {
+      font-size: .52rem;
+    }
+
+
+    /* -----------------------------
+       SECTIONS
+    ----------------------------- */
+
+    .si {
+      width: 100%;
+
+      max-width: 100%;
+
+      padding:
+        4rem
+        1.2rem;
+    }
+
+    .s-title {
+      font-size: 2.7rem;
+    }
+
+
+    /* -----------------------------
+       ABOUT
+    ----------------------------- */
+
+    .about-grid {
+      width: 100%;
+
+      grid-template-columns: 1fr;
+
+      gap: 2.5rem;
+    }
+
+    .about-text {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .about-text p {
+      font-size: .92rem;
+
+      line-height: 1.75;
+
+      overflow-wrap: anywhere;
+    }
+
+
+    /* -----------------------------
+       DNA
+    ----------------------------- */
+
+    .dna-wrap {
+      width: 100%;
+
+      min-width: 0;
+    }
+
+    .dna-grid {
+      grid-template-columns: 1fr;
+
+      width: 100%;
+    }
+
+    .dna-card {
+      width: 100%;
+
+      min-height: auto;
+
+      padding: 1rem;
+    }
+
+    .dna-card p {
+      font-size: .75rem;
+    }
+
+    .dna-flow {
+      width: 100%;
+
+      overflow-x: auto;
+
+      justify-content: flex-start;
+
+      scrollbar-width: none;
+    }
+
+    .dna-flow::-webkit-scrollbar {
+      display: none;
+    }
+
+    .dna-flow-item {
+      flex: 0 0 auto;
+
+      min-width: 70px;
+    }
+
+
+    /* -----------------------------
+       SKILLS
+    ----------------------------- */
+
+    .sk-grid {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      width: 100%;
+    }
+
+    .sk-tag {
+      min-width: 0;
+
+      padding: .65rem .7rem;
+    }
+
+    .sk-nm {
+      font-size: .78rem;
+
+      overflow-wrap: anywhere;
+    }
+
+
+    /* -----------------------------
+       PROJECTS
+    ----------------------------- */
+
+    .proj-grid {
+      grid-template-columns: 1fr;
+
+      width: 100%;
+    }
+
+    .proj-card {
+      min-width: 0;
+
+      padding: 1.5rem;
+    }
+
+
+    /* -----------------------------
+       CONTACT
+    ----------------------------- */
+
+    .contact-grid {
+      grid-template-columns: 1fr;
+
+      gap: 2rem;
+    }
+
+    .c-form-box {
+      padding: 1.5rem;
+    }
+
+
+    /* -----------------------------
+       RESUME
+    ----------------------------- */
+
+    .resume-card {
+      width: 100%;
+
+      flex-direction: column;
+
+      text-align: center;
+
+      padding: 2rem 1.2rem;
+
+      gap: 2rem;
+    }
+
+    .resume-info p {
+      max-width: 100%;
+    }
+
+    .r-chips {
+      justify-content: center;
+    }
+
+    .resume-acts {
+      width: 100%;
+    }
+
+    .resume-acts .btn {
+      width: 100%;
+
+      justify-content: center;
+    }
+
+
+    /* -----------------------------
+       FOOTER
+    ----------------------------- */
+
+    .ftr {
+      padding:
+        1.5rem
+        1rem;
+
+      flex-direction: column;
+
+      gap: .5rem;
+
+      text-align: center;
+    }
   }
-  @media(max-width:640px){
-    .nav-list{gap:1.1rem;}
-    .hero-name{font-size:3.4rem;}
-    .s-title{font-size:2.4rem;}
-    .sk-grid{grid-template-columns:repeat(2,1fr);}
-    .f-row{grid-template-columns:1fr;}
-    .dna-grid{grid-template-columns:1fr;}
-    .dna-flow{overflow-x:auto;justify-content:flex-start;}
-    .dna-flow-item{min-width:max-content;}
+
+
+  /* =========================================
+     SMALL MOBILE
+  ========================================= */
+
+  @media (max-width: 640px) {
+
+    /* HEADER */
+
+    .hdr {
+      padding:
+        .8rem
+        1rem;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+    }
+
+    /*
+      Don't allow navbar to increase page width.
+      Horizontal scroll only inside nav.
+    */
+
+    nav {
+      max-width: 62%;
+
+      overflow-x: auto;
+
+      scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-list {
+      width: max-content;
+
+      gap: .9rem;
+
+      white-space: nowrap;
+    }
+
+    .nav-link {
+      font-size: .58rem;
+    }
+
+
+    /* HERO */
+
+    .hero {
+      padding:
+        6.5rem
+        1rem
+        4.5rem;
+
+      gap: 2.5rem;
+    }
+
+    .badge {
+      font-size: .56rem;
+
+      padding:
+        .4rem
+        .8rem;
+
+      margin-bottom: 1.2rem;
+    }
+
+    .eyebrow {
+      font-size: .55rem;
+
+      letter-spacing: .16em;
+
+      line-height: 1.8;
+
+      max-width: 100%;
+    }
+
+    .eyebrow::before {
+      width: 20px;
+    }
+
+
+    /* NAME */
+
+    .hero-name {
+      font-size: clamp(
+        3rem,
+        16vw,
+        4.2rem
+      );
+
+      line-height: .9;
+
+      margin-bottom: 1.2rem;
+    }
+
+
+    /* ROLE */
+
+    .hero-role {
+      font-size: .68rem;
+
+      padding: 0 .3rem;
+
+      overflow-wrap: anywhere;
+    }
+
+
+    /* DESCRIPTION */
+
+    .hero-desc {
+      font-size: .82rem;
+
+      line-height: 1.75;
+
+      padding: 0 .2rem;
+
+      max-width: 100%;
+    }
+
+
+    /* BUTTONS */
+
+    .hero-acts {
+      display: grid;
+
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      width: 100%;
+
+      gap: .7rem;
+    }
+
+    .hero-acts .btn {
+      width: 100%;
+
+      justify-content: center;
+
+      padding:
+        .75rem
+        .5rem;
+
+      font-size: .58rem;
+
+      letter-spacing: .08em;
+    }
+
+    /*
+       Resume takes full width
+    */
+
+    .hero-acts .btn-dl {
+      grid-column: 1 / -1;
+    }
+
+
+    /* AVATAR */
+
+    .av-wrap {
+      width: 190px;
+      height: 190px;
+    }
+
+    .av-ring {
+      inset: -9px;
+    }
+
+    .av-ring2 {
+      inset: -17px;
+    }
+
+    .av-glow {
+      inset: -25px;
+    }
+
+
+    /* STATS */
+
+    .stat-row {
+      width: 100%;
+
+      gap: .45rem;
+    }
+
+    .stat-card {
+      padding: .75rem .3rem;
+    }
+
+    .stat-n {
+      font-size: 1.55rem;
+    }
+
+    .stat-l {
+      font-size: .45rem;
+
+      letter-spacing: .06em;
+    }
+
+
+    /* SECTION */
+
+    .si {
+      padding:
+        3.5rem
+        1rem;
+    }
+
+    .s-lbl {
+      font-size: .56rem;
+
+      letter-spacing: .2em;
+    }
+
+    .s-title {
+      font-size: 2.35rem;
+
+      margin-bottom: 2rem;
+    }
+
+
+    /* SKILLS */
+
+    .sk-grid {
+      grid-template-columns: 1fr 1fr;
+
+      gap: .45rem;
+    }
+
+    .sk-tag {
+      padding: .6rem .55rem;
+
+      border-radius: 8px;
+    }
+
+    .sk-ic {
+      font-size: .85rem;
+    }
+
+    .sk-nm {
+      font-size: .68rem;
+    }
+
+
+    /* PROJECT */
+
+    .proj-card {
+      padding: 1.25rem;
+
+      border-radius: 14px;
+    }
+
+    .proj-title {
+      font-size: 1.15rem;
+    }
+
+    .proj-desc {
+      font-size: .82rem;
+    }
+
+
+    /* ABOUT */
+
+    .about-text p {
+      font-size: .84rem;
+    }
+
+    .edu-block {
+      padding: 1.1rem;
+    }
+
+
+    /* DNA */
+
+    .dna-grid {
+      gap: .7rem;
+    }
+
+    .dna-card {
+      padding: .95rem;
+
+      border-radius: 10px;
+    }
+
+    .dna-icon {
+      width: 34px;
+      height: 34px;
+
+      font-size: .95rem;
+    }
+
+    .dna-card h3 {
+      font-size: .82rem;
+    }
+
+    .dna-card p {
+      font-size: .7rem;
+
+      line-height: 1.5;
+    }
+
+
+    /* CONTACT */
+
+    .f-row {
+      grid-template-columns: 1fr;
+    }
+
+    .c-form-box {
+      padding: 1.2rem;
+    }
+
+
+    /* RESUME */
+
+    .resume-card {
+      padding: 1.5rem 1rem;
+    }
+
+    .resume-info h3 {
+      font-size: 2rem;
+    }
+
+
+    /* SCROLL */
+
+    .scroll-ind {
+      bottom: .3rem;
+
+      font-size: .5rem;
+    }
+
+    .scroll-line {
+      margin-top: 2rem;
+
+      height: 28px;
+    }
+  }
+
+
+  /* =========================================
+     VERY SMALL PHONES
+  ========================================= */
+
+  @media (max-width: 380px) {
+
+    .brand {
+      font-size: 1.15rem;
+    }
+
+    nav {
+      max-width: 58%;
+    }
+
+    .nav-list {
+      gap: .65rem;
+    }
+
+    .nav-link {
+      font-size: .5rem;
+    }
+
+    .hero {
+      padding-left: .8rem;
+      padding-right: .8rem;
+    }
+
+    .hero-name {
+      font-size: 2.8rem;
+    }
+
+    .hero-desc {
+      font-size: .78rem;
+    }
+
+    .hero-acts {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-acts .btn-dl {
+      grid-column: auto;
+    }
+
+    .stat-n {
+      font-size: 1.35rem;
+    }
+
+    .stat-l {
+      font-size: .4rem;
+    }
   }
 `;
 
