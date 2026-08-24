@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import AvatarIllustration from "./components/Avatarillustration";
-import resumePdf from "./assets/Dharshini_S_RESUME.pdf";
+import resumePdf from "../public/Dharshini_S_RESUME.pdf";
 const styles = `
   @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
 
@@ -79,7 +79,17 @@ const styles = `
   @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
 
   .hero-desc { font-size:1.1rem; color:var(--muted); max-width:480px; line-height:1.8; margin-bottom:2.5rem; animation:fadein .6s 1.3s ease both; }
-  .hero-acts { display:flex; gap:1rem; flex-wrap:wrap; animation:fadein .6s 1.5s ease both; }
+ .hero-acts {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: nowrap;
+  animation: fadein .6s 1.5s ease both;
+}
+
+.hero-acts .btn {
+  white-space: nowrap;
+}
 
   /* BUTTONS */
   .btn { display:inline-flex; align-items:center; gap:.5rem; padding:.82rem 2rem; border-radius:4px; font-family:var(--font-m); font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; cursor:none; position:relative; overflow:hidden; transition:transform .2s,box-shadow .3s; border:1px solid transparent; will-change:transform; }
@@ -229,9 +239,9 @@ const styles = `
   .ftr-brand { font-family:var(--font-d); font-size:1.15rem; letter-spacing:.1em; color:var(--accent); }
   .ftr-txt { font-family:var(--font-m); font-size:.72rem; color:var(--muted); }
 
-  .scroll-ind { position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:.45rem; color:var(--muted); font-family:var(--font-m); font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; animation:sb 2s ease-in-out infinite; }
+  .scroll-ind { position:absolute; bottom:0.1rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:.45rem; color:var(--muted); font-family:var(--font-m); font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; animation:sb 2s ease-in-out infinite;margin-Top:1rem; }
   @keyframes sb { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-7px)} }
-  .scroll-line { width:1px; height:38px; background:linear-gradient(180deg,var(--cyan),transparent); }
+  .scroll-line { margin-top:10rem; width:1px; height:38px; background:linear-gradient(180deg,var(--cyan),transparent); }
 
   /* ANIMATE IN */
   .ain { opacity:0; transform:translateY(32px); transition:opacity .7s ease,transform .7s ease; }
@@ -241,7 +251,153 @@ const styles = `
   .ain-r { opacity:0; transform:translateX(32px); transition:opacity .7s ease,transform .7s ease; }
   .ain-r.vis { opacity:1; transform:translateX(0); }
 
-  /* RESPONSIVE */
+  
+  /* ENGINEERING DNA — SIMPLE & CLEAN */
+  .about-grid {
+    display:grid;
+    grid-template-columns:minmax(0, .95fr) minmax(0, 1.35fr);
+    gap:3rem;
+    align-items:start;
+  }
+
+  .dna-wrap {
+    width:100%;
+  }
+
+  .dna-label {
+    display:flex;
+    align-items:center;
+    gap:.8rem;
+    margin-bottom:1rem;
+    font-family:var(--font-m);
+    font-size:.62rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--cyan);
+  }
+
+  .dna-label::after {
+    content:'';
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg,rgba(0,229,255,.25),transparent);
+  }
+
+  .dna-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.85rem;
+  }
+
+  .dna-card {
+    min-width:0;
+    min-height:175px;
+    padding:1.15rem;
+    background:rgba(11,20,34,.72);
+    border:1px solid var(--border);
+    border-radius:12px;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+  }
+
+  .dna-card:hover {
+    transform:translateY(-4px);
+    border-color:rgba(0,229,255,.3);
+    box-shadow:0 12px 30px rgba(0,0,0,.28);
+  }
+
+  .dna-number {
+    align-self:flex-end;
+    margin-bottom:.2rem;
+    font-family:var(--font-m);
+    font-size:.55rem;
+    color:rgba(122,163,255,.4);
+  }
+
+  .dna-icon {
+    width:38px;
+    height:38px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:.7rem;
+    border:1px solid rgba(61,126,255,.16);
+    border-radius:9px;
+    background:rgba(61,126,255,.06);
+    font-size:1.05rem;
+  }
+
+  .dna-card h3 {
+    margin:0 0 .35rem;
+    font-size:.95rem;
+    font-weight:700;
+    color:var(--white);
+  }
+
+  .dna-card p {
+    margin:0;
+    color:var(--muted);
+    font-size:.78rem;
+    line-height:1.55;
+  }
+
+  .dna-tags {
+    display:flex;
+    flex-wrap:wrap;
+    gap:.3rem;
+    margin-top:auto;
+    padding-top:.75rem;
+  }
+
+  .dna-tags span {
+    padding:.22rem .45rem;
+    border:1px solid rgba(61,126,255,.14);
+    border-radius:4px;
+    background:rgba(61,126,255,.05);
+    color:var(--accent2);
+    font-family:var(--font-m);
+    font-size:.48rem;
+  }
+
+  .dna-flow {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:.7rem;
+    margin-top:1rem;
+    padding:.8rem 1rem;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:rgba(11,20,34,.5);
+  }
+
+  .dna-flow-item {
+    display:flex;
+    align-items:center;
+    gap:.35rem;
+    font-family:var(--font-m);
+  }
+
+  .dna-flow-item span {
+    color:var(--cyan);
+    font-size:.5rem;
+  }
+
+  .dna-flow-item strong {
+    color:var(--white);
+    font-size:.55rem;
+    letter-spacing:.08em;
+  }
+
+  .dna-arrow {
+    color:var(--accent);
+    font-family:var(--font-m);
+    font-size:.7rem;
+  }
+
+/* RESPONSIVE */
   @media(max-width:900px){
     .hero{flex-direction:column;text-align:center;padding:7rem 1.5rem 4rem;}
     .eyebrow{justify-content:center;}
@@ -261,6 +417,9 @@ const styles = `
     .s-title{font-size:2.4rem;}
     .sk-grid{grid-template-columns:repeat(2,1fr);}
     .f-row{grid-template-columns:1fr;}
+    .dna-grid{grid-template-columns:1fr;}
+    .dna-flow{overflow-x:auto;justify-content:flex-start;}
+    .dna-flow-item{min-width:max-content;}
   }
 `;
 
@@ -669,32 +828,295 @@ export default function Portfolio() {
       </section>
 
       {/* ABOUT */}
-      <section id="about" className="sw about-sec">
-        <div className="si">
-          <div className="s-lbl ain">Background</div>
-          <h2 className="s-title ain">About <em>Me</em></h2>
-          <div className="about-grid">
-            <div className="about-text ain-l">
-              <p>I'm a <strong>Full Stack Developer</strong> with professional experience at <strong>Nextflare Solutions LLC</strong> and <strong>KnowledgeQ Interactive Consultancy Services Pvt. Ltd.</strong>. I build modern web and mobile applications using <strong>React.js, React Native, TypeScript, Node.js, and Supabase</strong>.</p>
-              <p>My work spans frontend development, REST API integration, backend services, database operations, <strong>LLM/AI workflows, GitHub scraping, PostHog analytics, k6 performance testing, sanity testing, and regression testing</strong>.</p>
-              <div className="edu-block">
-                <div className="edu-lbl">Education</div>
-                <div className="edu-deg">B.Sc. Computer Science</div>
-                <div className="edu-sch">APA Arts and Science College, Palani</div>
-                <div className="edu-yr">2021 – 2024</div>
-              </div>
-            </div>
-            <div>
-              {[{ ic: "⚡", t: "Fast Learner", d: "Rapidly adapts to new tools, frameworks, and codebases." }, { ic: "🤝", t: "Team Player", d: "Communicates clearly and collaborates with cross-functional teams." }, { ic: "🧠", t: "Problem Solver", d: "Breaks complex challenges into clean, well-structured solutions." }, { ic: "🚀", t: "Shipping Mindset", d: "Balances quality with speed — building production-ready features." }].map((h, i) => (
-                <div key={h.t} className="hl-bar ain" style={{ transitionDelay: `${i * 90}ms` }}>
-                  <span className="hl-ic">{h.ic}</span>
-                  <div><strong>{h.t}</strong><p>{h.d}</p></div>
-                </div>
-              ))}
-            </div>
-          </div>
+   {/* ABOUT */}
+<section id="about" className="sw about-sec">
+  <div className="si">
+
+    <div className="s-lbl ain">
+      Background
+    </div>
+
+    <h2 className="s-title ain">
+      About <em>Me</em>
+    </h2>
+
+    <div className="about-grid">
+
+      {/* LEFT SIDE */}
+      <div className="about-text ain-l">
+
+        <div className="about-content">
+
+          <p>
+            I'm a <strong>Full Stack Developer</strong> with professional
+            experience at <strong>Nextflare Solutions LLC</strong> and{" "}
+            <strong>
+              KnowledgeQ Interactive Consultancy Services Pvt. Ltd.
+            </strong>
+            . I build modern web and mobile applications using{" "}
+            <strong>
+              React.js, React Native, TypeScript, Node.js, and Supabase
+            </strong>
+            .
+          </p>
+
+          <p>
+            My work spans frontend development, REST API integration,
+            backend services, database operations,{" "}
+            <strong>
+              LLM/AI workflows, GitHub scraping, PostHog analytics,
+              k6 performance testing, sanity testing, and regression testing
+            </strong>
+            .
+          </p>
+
         </div>
-      </section>
+
+        {/* EDUCATION */}
+        <div className="edu-block">
+
+          <div className="edu-lbl">
+            Education
+          </div>
+
+          <div className="edu-deg">
+            B.Sc. Computer Science
+          </div>
+
+          <div className="edu-sch">
+            APA Arts and Science College, Palani
+          </div>
+
+          <div className="edu-yr">
+            2021 – 2024
+          </div>
+
+        </div>
+
+      </div>
+
+
+      {/* RIGHT SIDE */}
+      <div className="dna-wrap ain-r">
+
+        <div className="dna-label">
+          ENGINEERING DNA
+        </div>
+
+        <div className="dna-grid">
+
+          {/* 01 */}
+          <article className="dna-card">
+
+            <span className="dna-number">
+              01
+            </span>
+
+            <div className="dna-icon">
+              🧠
+            </div>
+
+            <h3>
+              AI Augmented
+            </h3>
+
+            <p>
+              Uses AI to explore ideas, solve problems,
+              and speed up development.
+            </p>
+
+            <div className="dna-tags">
+              <span>LLM</span>
+              <span>AI APIs</span>
+            </div>
+
+          </article>
+
+
+          {/* 02 */}
+          <article className="dna-card">
+
+            <span className="dna-number">
+              02
+            </span>
+
+            <div className="dna-icon">
+              ⚡
+            </div>
+
+            <h3>
+              Product Builder
+            </h3>
+
+            <p>
+              Turns requirements into clean and responsive
+              web and mobile experiences.
+            </p>
+
+            <div className="dna-tags">
+              <span>React</span>
+              <span>React Native</span>
+            </div>
+
+          </article>
+
+
+          {/* 03 */}
+          <article className="dna-card">
+
+            <span className="dna-number">
+              03
+            </span>
+
+            <div className="dna-icon">
+              🔍
+            </div>
+
+            <h3>
+              Problem Solver
+            </h3>
+
+            <p>
+              Finds root causes across UI, APIs,
+              backend services, and data.
+            </p>
+
+            <div className="dna-tags">
+              <span>Debugging</span>
+              <span>REST API</span>
+            </div>
+
+          </article>
+
+
+          {/* 04 */}
+          <article className="dna-card">
+
+            <span className="dna-number">
+              04
+            </span>
+
+            <div className="dna-icon">
+              🧪
+            </div>
+
+            <h3>
+              Quality Driven
+            </h3>
+
+            <p>
+              Validates features through testing,
+              debugging, and performance checks.
+            </p>
+
+            <div className="dna-tags">
+              <span>Testing</span>
+              <span>k6</span>
+            </div>
+
+          </article>
+
+
+          {/* 05 */}
+          <article className="dna-card">
+
+            <span className="dna-number">
+              05
+            </span>
+
+            <div className="dna-icon">
+              📊
+            </div>
+
+            <h3>
+              Data Mindset
+            </h3>
+
+            <p>
+              Uses analytics and performance insights
+              to improve user experience.
+            </p>
+
+            <div className="dna-tags">
+              <span>PostHog</span>
+              <span>Analytics</span>
+            </div>
+
+          </article>
+
+
+          {/* 06 */}
+          <article className="dna-card">
+
+            <span className="dna-number">
+              06
+            </span>
+
+            <div className="dna-icon">
+              🚀
+            </div>
+
+            <h3>
+              Ship & Iterate
+            </h3>
+
+            <p>
+              Builds, reviews, ships, and continuously
+              improves production features.
+            </p>
+
+            <div className="dna-tags">
+              <span>Git</span>
+              <span>PRs</span>
+            </div>
+
+          </article>
+
+        </div>
+
+
+        {/* DEVELOPMENT FLOW */}
+        <div className="dna-flow">
+
+          <div className="dna-flow-item">
+            <span>01</span>
+            <strong>THINK</strong>
+          </div>
+
+          <div className="dna-arrow">
+            →
+          </div>
+
+          <div className="dna-flow-item">
+            <span>02</span>
+            <strong>BUILD</strong>
+          </div>
+
+          <div className="dna-arrow">
+            →
+          </div>
+
+          <div className="dna-flow-item">
+            <span>03</span>
+            <strong>TEST</strong>
+          </div>
+
+          <div className="dna-arrow">
+            →
+          </div>
+
+          <div className="dna-flow-item">
+            <span>04</span>
+            <strong>SHIP</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
 
       {/* RESUME */}
       <section className="sw resume-sec">
@@ -710,9 +1132,21 @@ export default function Portfolio() {
                 <span className="r-chip">📅 1+ Year Experience</span>
               </div>
             </div>
-            <div className="resume-acts">
-              <MagBtn href={resumePdf} download="Dharshini_S_RESUME.pdf" className="btn-primary" style={{ minWidth: 200, justifyContent: "center" }}>⬇ Download Resume</MagBtn>
-              <MagBtn href="mailto:dharshinidd567@gmail.com" className="btn-ghost" style={{ minWidth: 200, justifyContent: "center" }}>✉ Email Directly</MagBtn>
+            <div className="resume-actions">
+              <MagBtn
+                href="/Dharshini_S_RESUME.pdf"
+                download="Dharshini_S_RESUME.pdf"
+                className="btn-primary"
+              >
+                ⬇ Download Resume
+              </MagBtn>
+
+              <MagBtn
+                href="mailto:dharshini@example.com"
+                className="btn-ghost" style={{ minWidth: 200, justifyContent: "center" ,marginLeft: "1rem"}}
+              >
+                ✉ Email Directly
+              </MagBtn>
             </div>
           </div>
         </div>
